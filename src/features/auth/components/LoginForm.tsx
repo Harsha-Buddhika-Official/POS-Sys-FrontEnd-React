@@ -12,10 +12,13 @@ export function LoginForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+
   const login = useLogin();
   const notice = useSessionNotice();
+
   const message = login.error?.message ?? notice;
-  const canSubmit = username.trim() !== "" && password !== "" && !login.isPending;
+  const canSubmit =
+    username.trim() !== "" && password !== "" && !login.isPending;
 
   const handleSubmit: ComponentProps<"form">["onSubmit"] = (event) => {
     event.preventDefault();
@@ -25,7 +28,10 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {message && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p
+          role="alert"
+          className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
           {message}
         </p>
       )}
@@ -36,6 +42,8 @@ export function LoginForm() {
         value={username}
         onChange={(e) => setUsername(e.target.value)}
         autoComplete="username"
+        autoCapitalize="none"
+        spellCheck={false}
         maxLength={50}
         autoFocus
       />
@@ -50,6 +58,7 @@ export function LoginForm() {
         trailing={
           <button
             type="button"
+            className="-mr-2 p-2"
             onClick={() => setShowPassword((v) => !v)}
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
