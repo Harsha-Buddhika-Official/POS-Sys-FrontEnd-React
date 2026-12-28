@@ -51,11 +51,23 @@ export async function apiRequest<T>(
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (method !== "GET") headers["X-XSRF-TOKEN"] = await getCsrfToken();
 
-  const response = await send(path, {
-    method,
-    headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
+  const execute = () =>
+    send(path, {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+
+  let response = await execute();
+
+  if (response.status === 403 && method !== "GET") {
+    const peek = await response.clone().json().catch(() => null);
+    if (peek?.message === "Invalid or missing CSRF token") {
+      await send("/auth/csrf", { method: "GET" });
+      headers["X-XSRF-TOKEN"] = await getCsrfToken();
+      response = await execute();
+    }
+  }
 
   if (!response.ok) {
     const data = await response.json().catch(() => null);
