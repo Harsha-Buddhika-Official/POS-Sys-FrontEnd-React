@@ -2,7 +2,9 @@ import { Navigate, Route, Routes } from "react-router";
 import { LoginPage } from "../features/auth/pages/LoginPage";
 import { GuestRoute } from "./guards/GuestRoute";
 import { ProtectedRoute } from "./guards/ProtectedRoute";
-import { HomePage } from "./HomePage";
+import { AppLayout } from "../components/layout/AppLayout";
+import { PosPage } from "../features/sales/pages/PosPage";
+import { RootPage } from "./RootPage";
 import { StartShiftPage } from "../features/shift/pages/StartShiftPage";
 import { ShiftGuard } from "./guards/ShiftGuard";
 
@@ -14,8 +16,13 @@ export function AppRoutes() {
       </Route>
       <Route element={<ProtectedRoute />}>
         <Route path="/shift/start" element={<StartShiftPage />} />
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<RootPage />} />
+        </Route>
         <Route element={<ShiftGuard />}>
-          <Route path="/" element={<HomePage />} />
+          <Route element={<AppLayout />}>
+            <Route path="/pos" element={<PosPage />} />
+          </Route>
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

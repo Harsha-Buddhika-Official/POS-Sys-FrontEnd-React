@@ -1,6 +1,8 @@
+@import "@fontsource-variable/inter";
 @import "tailwindcss";
 
 @theme {
+  --font-sans: "Inter Variable", sans-serif;
   --color-primary: #f97316;
   --color-primary-dark: #9a4300;
   --color-primary-soft: #ffdcc8;

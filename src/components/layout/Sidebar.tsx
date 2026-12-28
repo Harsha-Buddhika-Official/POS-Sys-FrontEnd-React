@@ -1,0 +1,56 @@
+import BarChart from "@mui/icons-material/BarChart";
+import Dashboard from "@mui/icons-material/Dashboard";
+import DescriptionOutlined from "@mui/icons-material/DescriptionOutlined";
+import Inventory2Outlined from "@mui/icons-material/Inventory2Outlined";
+import Logout from "@mui/icons-material/Logout";
+import PeopleOutlined from "@mui/icons-material/PeopleOutlined";
+import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
+import { NavLink } from "react-router";
+import { useCurrentUser, useLogout } from "../../features/auth/hooks/useAuth";
+import type { Role } from "../../features/auth/types";
+
+// to නැති ඒවා = page එක තාම හදලා නැහැ
+const NAV: { label: string; icon: typeof Dashboard; roles: Role[]; to?: string }[] = [
+  { label: "Sale", icon: Dashboard, roles: ["ADMIN", "CASHIER"], to: "/pos" },
+  { label: "Products", icon: Inventory2Outlined, roles: ["ADMIN", "CASHIER"] },
+  { label: "Reports", icon: BarChart, roles: ["ADMIN"], to: "/" },
+  { label: "Customers", icon: PeopleOutlined, roles: ["ADMIN", "CASHIER"] },
+  { label: "Stock history", icon: DescriptionOutlined, roles: ["ADMIN"] },
+  { label: "Settings", icon: SettingsOutlined, roles: ["ADMIN"] },
+];
+
+const BASE = "flex justify-center rounded-lg border-l-4 p-3";
+const IDLE = "border-transparent text-muted";
+
+export function Sidebar() {
+  const { data: user } = useCurrentUser();
+  const logout = useLogout();
+
+  return (
+    <nav className="flex shrink-0 justify-around gap-2 bg-white p-2 shadow-md md:w-20 md:flex-col md:justify-start md:gap-4 md:py-6">
+      {NAV.filter((i) => user && i.roles.includes(user.role)).map(({ label, icon: Icon, to }) =>
+        to ? (
+          <NavLink
+            key={label}
+            to={to}
+            end
+            title={label}
+            aria-label={label}
+            className={({ isActive }) =>
+              `${BASE} ${isActive ? "border-primary-dark bg-surface text-primary-dark" : `${IDLE} hover:bg-surface`}`
+            }
+          >
+            <Icon fontSize="large" />
+          </NavLink>
+        ) : (
+          <button key={label} type="button" disabled title={`${label} (coming soon)`} aria-label={label} className={`${BASE} ${IDLE} opacity-40`}>
+            <Icon fontSize="large" />
+          </button>
+        ),
+      )}
+      <button type="button" title="Logout" aria-label="Logout" className={`${BASE} ${IDLE} hover:bg-surface md:mt-auto`} disabled={logout.isPending} onClick={() => logout.mutate()}>
+        <Logout />
+      </button>
+    </nav>
+  );
+}

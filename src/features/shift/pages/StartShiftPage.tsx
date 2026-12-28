@@ -18,7 +18,7 @@ export function StartShiftPage() {
   const openShift = useOpenShift();
   const logout = useLogout();
 
-  if (shift.data) return <Navigate to="/" replace />;
+  if (shift.data) return <Navigate to="/pos" replace />;
   if (shift.isPending || settings.isPending) {
     return <FullScreenMessage>Loading...</FullScreenMessage>;
   }
