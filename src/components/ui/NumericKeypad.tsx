@@ -21,7 +21,7 @@ export function NumericKeypad({ value, onChange, maxLength = 9, disabled }: Nume
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (disabled || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (disabled || e.target instanceof HTMLInputElement || e.ctrlKey || e.metaKey || e.altKey) return;
       if (/^[0-9]$/.test(e.key)) press(e.key);
       else if (e.key === "Backspace") backspace();
       else if (e.key === "Delete") onChange("");

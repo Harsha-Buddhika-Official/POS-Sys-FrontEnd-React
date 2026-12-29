@@ -10,3 +10,23 @@
   --color-ink: #1a1c1c;
   --color-muted: #5b4036;
 }
+
+.receipt-print {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+  body > *:not(.receipt-print) {
+    display: none !important;
+  }
+  .receipt-print {
+    display: block;
+    width: 72mm;
+    padding: 2mm;
+    font: 12px/1.4 monospace;
+    color: #000;
+  }
+}

@@ -9,6 +9,8 @@ import type { SaleProduct } from "../../products/types";
 import { CartPanel } from "../components/CartPanel";
 import { PosHeader } from "../components/PosHeader";
 import { useCart } from "../hooks/useCart";
+import { PaymentDialog } from "../components/PaymentDialog";
+import { cartTotals } from "../services/cartService";
 
 export function PosPage() {
   const products = useSellableProducts();
@@ -19,6 +21,8 @@ export function PosPage() {
   const [scanMessage, setScanMessage] = useState<string | null>(null);
   const [toast, setToast] = useState<{ id: number } | null>(null);
   const error = products.error ?? categories.error;
+  const [paying, setPaying] = useState(false);
+
 
   // refresh කළාම cart එකේ price/discount එකත් අලුත් වෙන්න
   const cartLines = cart.lines.map((line) => ({
@@ -95,8 +99,17 @@ export function PosPage() {
         lines={cartLines}
         onChangeQuantity={cart.changeQuantity}
         onClear={cart.clear}
-        onCheckout={() => {}} // payment step
+        onCheckout={() => setPaying(true)}
       />
+
+      {paying && (
+        <PaymentDialog
+          lines={cartLines}
+          totalCents={cartTotals(cartLines).total}
+          onPaid={cart.clear}
+          onClose={() => setPaying(false)}
+        />
+      )}
 
       {toast && <Toast message="Item added to cart" />}
     </div>
