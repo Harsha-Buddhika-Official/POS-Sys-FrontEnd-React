@@ -6,4 +6,7 @@ export const shiftApi = {
 
   open: (body: OpenShiftRequest) =>
     apiRequest<Shift>("/shifts", { method: "POST", body }),
+
+  close: (id: string, body: { closingCash?: number }) =>
+    apiRequest<Shift>(`/shifts/${id}/close`, { method: "PATCH", body }),
 };

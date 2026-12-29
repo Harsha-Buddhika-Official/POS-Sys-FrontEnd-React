@@ -28,3 +28,13 @@ export function useOpenShift() {
     },
   });
 }
+
+export function useCloseShift() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: shiftService.close,
+    onSuccess: () => queryClient.setQueryData(shiftKeys.current, null),
+    onError: () => queryClient.invalidateQueries({ queryKey: shiftKeys.current }),
+  });
+}

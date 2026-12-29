@@ -14,4 +14,12 @@ export const shiftService = {
       openingCents === null ? {} : { openingCash: centsToAmount(openingCents) },
     );
   },
+
+  /** closingCents = null නම් මේ shift එකට cash ගණන් කිරීමක් නැහැ */
+  close({ id, closingCents }: { id: string; closingCents: number | null }): Promise<Shift> {
+    return shiftApi.close(
+      id,
+      closingCents === null ? {} : { closingCash: centsToAmount(closingCents) },
+    );
+  },
 };

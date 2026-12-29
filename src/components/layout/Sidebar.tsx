@@ -1,13 +1,17 @@
 import BarChart from "@mui/icons-material/BarChart";
 import Dashboard from "@mui/icons-material/Dashboard";
 import DescriptionOutlined from "@mui/icons-material/DescriptionOutlined";
+import EventBusy from "@mui/icons-material/EventBusy";
 import Inventory2Outlined from "@mui/icons-material/Inventory2Outlined";
 import Logout from "@mui/icons-material/Logout";
 import PeopleOutlined from "@mui/icons-material/PeopleOutlined";
 import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
+import { useState } from "react";
 import { NavLink } from "react-router";
 import { useCurrentUser, useLogout } from "../../features/auth/hooks/useAuth";
 import type { Role } from "../../features/auth/types";
+import { useCurrentShift } from "../../features/shift/hooks/useShift";
+import { LogoutDialog } from "./LogoutDialog";
 
 // to නැති ඒවා = page එක තාම හදලා නැහැ
 const NAV: { label: string; icon: typeof Dashboard; roles: Role[]; to?: string }[] = [
@@ -24,7 +28,9 @@ const IDLE = "border-transparent text-muted";
 
 export function Sidebar() {
   const { data: user } = useCurrentUser();
+  const { data: shift } = useCurrentShift();
   const logout = useLogout();
+  const [confirmLogout, setConfirmLogout] = useState(false);
 
   return (
     <nav className="flex shrink-0 justify-around gap-2 bg-white p-2 shadow-md md:w-20 md:flex-col md:justify-start md:gap-4 md:py-6">
@@ -48,9 +54,31 @@ export function Sidebar() {
           </button>
         ),
       )}
-      <button type="button" title="Logout" aria-label="Logout" className={`${BASE} ${IDLE} hover:bg-surface md:mt-auto`} disabled={logout.isPending} onClick={() => logout.mutate()}>
+
+      {shift && (
+        <NavLink to="/shift/close" title="Close Shift" aria-label="Close Shift" className={`${BASE} ${IDLE} hover:bg-surface md:mt-auto`}>
+          <EventBusy />
+        </NavLink>
+      )}
+      <button
+        type="button"
+        title="Logout"
+        aria-label="Logout"
+        className={`${BASE} ${IDLE} hover:bg-surface ${shift ? "" : "md:mt-auto"}`}
+        disabled={logout.isPending}
+        onClick={() => (shift ? setConfirmLogout(true) : logout.mutate())}
+      >
         <Logout />
       </button>
+
+      {confirmLogout && (
+        <LogoutDialog
+          isPending={logout.isPending}
+          error={logout.error?.message}
+          onLogout={() => logout.mutate()}
+          onCancel={() => setConfirmLogout(false)}
+        />
+      )}
     </nav>
   );
 }
