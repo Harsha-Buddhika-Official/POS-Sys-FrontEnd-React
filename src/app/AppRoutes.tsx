@@ -8,6 +8,7 @@ import { RootPage } from "./RootPage";
 import { StartShiftPage } from "../features/shift/pages/StartShiftPage";
 import { ShiftGuard } from "./guards/ShiftGuard";
 import { CloseShiftPage } from "../features/shift/pages/CloseShiftPage";
+import { ProductsPage } from "../features/products/pages/ProductsPage";
 
 export function AppRoutes() {
   return (
@@ -25,6 +26,11 @@ export function AppRoutes() {
           <Route element={<AppLayout />}>
             <Route path="/pos" element={<PosPage />} />
           </Route>
+        </Route>
+      </Route>
+      <Route element={<ProtectedRoute allow={["ADMIN"]} />}>
+        <Route element={<AppLayout />}>
+          <Route path="/products" element={<ProductsPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

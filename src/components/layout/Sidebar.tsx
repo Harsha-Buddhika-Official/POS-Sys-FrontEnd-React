@@ -16,7 +16,7 @@ import { LogoutDialog } from "./LogoutDialog";
 // to නැති ඒවා = page එක තාම හදලා නැහැ
 const NAV: { label: string; icon: typeof Dashboard; roles: Role[]; to?: string }[] = [
   { label: "Sale", icon: Dashboard, roles: ["ADMIN", "CASHIER"], to: "/pos" },
-  { label: "Products", icon: Inventory2Outlined, roles: ["ADMIN", "CASHIER"] },
+  { label: "Products", icon: Inventory2Outlined, roles: ["ADMIN"], to: "/products" },
   { label: "Reports", icon: BarChart, roles: ["ADMIN"], to: "/" },
   { label: "Customers", icon: PeopleOutlined, roles: ["ADMIN", "CASHIER"] },
   { label: "Stock history", icon: DescriptionOutlined, roles: ["ADMIN"] },
