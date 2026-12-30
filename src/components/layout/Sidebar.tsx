@@ -17,13 +17,31 @@ import ManageHistory from "@mui/icons-material/ManageHistory";
 
 // to නැති ඒවා = page එක තාම හදලා නැහැ
 const NAV: { label: string; icon: typeof Dashboard; roles: Role[]; to?: string }[] = [
+  // { label: "Sale", icon: Dashboard, roles: ["ADMIN", "CASHIER"], to: "/pos" },
+  // { label: "Products", icon: Inventory2Outlined, roles: ["ADMIN"], to: "/products" },
+  // { label: "Returns", icon: SwapHoriz, roles: ["ADMIN", "CASHIER"], to: "/returns" },
+  // { label: "Return history", icon: ManageHistory, roles: ["ADMIN"], to: "/returns/history" },
+  // { label: "Reports", icon: BarChart, roles: ["ADMIN"], to: "/" },
+  // { label: "Customers", icon: PeopleOutlined, roles: ["ADMIN", "CASHIER"], to: "/customers" },
+  // { label: "Stock history", icon: DescriptionOutlined, roles: ["ADMIN"] },
+  // { label: "Settings", icon: SettingsOutlined, roles: ["ADMIN"] },
+  
+  // 1. Daily cashier operations
   { label: "Sale", icon: Dashboard, roles: ["ADMIN", "CASHIER"], to: "/pos" },
-  { label: "Products", icon: Inventory2Outlined, roles: ["ADMIN"], to: "/products" },
   { label: "Returns", icon: SwapHoriz, roles: ["ADMIN", "CASHIER"], to: "/returns" },
-  { label: "Return history", icon: ManageHistory, roles: ["ADMIN"], to: "/returns/history" },
+  { label: "Customers", icon: PeopleOutlined, roles: ["ADMIN", "CASHIER"], to: "/customers" },
+
+  // 2. Inventory management
+  { label: "Products", icon: Inventory2Outlined, roles: ["ADMIN"], to: "/products" },
+  { label: "Stock History", icon: DescriptionOutlined, roles: ["ADMIN"] },
+
+  // 3. Transaction history
+  { label: "Return History", icon: ManageHistory, roles: ["ADMIN"], to: "/returns/history" },
+
+  // 4. Business monitoring
   { label: "Reports", icon: BarChart, roles: ["ADMIN"], to: "/" },
-  { label: "Customers", icon: PeopleOutlined, roles: ["ADMIN", "CASHIER"] },
-  { label: "Stock history", icon: DescriptionOutlined, roles: ["ADMIN"] },
+
+  // 5. Administration
   { label: "Settings", icon: SettingsOutlined, roles: ["ADMIN"] },
 ];
 
