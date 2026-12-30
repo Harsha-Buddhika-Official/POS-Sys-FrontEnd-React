@@ -12,13 +12,14 @@ import { cartTotals } from "../../sales/services/cartService";
 import { useExchange } from "../hooks/useReturns";
 import { useReturnSelection } from "../hooks/useReturnSelection";
 import type { ReturnLookup, ReturnReason } from "../types";
+import { REASONS } from "../reasons";
 
-const REASONS: Record<ReturnReason, string> = {
-  DEFECTIVE: "Defective (not restocked)",
-  WRONG_ITEM: "Wrong item",
-  CUSTOMER_CHANGED_MIND: "Customer changed mind",
-  OTHER: "Other",
-};
+// const REASONS: Record<ReturnReason, string> = {
+//   DEFECTIVE: "Defective (not restocked)",
+//   WRONG_ITEM: "Wrong item",
+//   CUSTOMER_CHANGED_MIND: "Customer changed mind",
+//   OTHER: "Other",
+// };
 
 export function ExchangeWorkspace({ sale, onDone }: { sale: ReturnLookup; onDone: () => void }) {
   const returns = useReturnSelection(sale.items);
