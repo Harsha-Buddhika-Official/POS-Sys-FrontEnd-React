@@ -24,9 +24,10 @@ interface Props {
   totalCents: number;
   onPaid: () => void;
   onClose: () => void;
+  customerId?: string;
 }
 
-export function PaymentDialog({ lines, totalCents, onPaid, onClose }: Props) {
+export function PaymentDialog({ lines, totalCents, onPaid, onClose, customerId }: Props) {
   const checkout = useCheckout();
 
   return (
@@ -38,7 +39,7 @@ export function PaymentDialog({ lines, totalCents, onPaid, onClose }: Props) {
           totalCents={totalCents}
           isPending={checkout.isPending}
           error={checkout.error}
-          onConfirm={(payment) => checkout.mutate({ lines, payment }, { onSuccess: onPaid })}
+          onConfirm={(payment) => checkout.mutate({ lines, payment, customerId }, { onSuccess: onPaid })}
         />
       )}
     </Modal>
