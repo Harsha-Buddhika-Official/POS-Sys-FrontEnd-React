@@ -38,3 +38,40 @@ export interface ExchangeResponse {
   amountPaid: number;
   exchangeSale: SaleResponse;
 }
+
+export interface PagedResponse<T> {
+  content: T[];
+  page: { size: number; number: number; totalElements: number; totalPages: number };
+}
+
+export interface ReturnSummary {
+  id: string;
+  originalInvoiceNo: string;
+  exchangeInvoiceNo: string;
+  reason: ReturnReason;
+  cashierName: string;
+  totalCredited: number;
+  exchangeTotal: number;
+  amountPaid: number;
+  createdAt: string;
+}
+
+export interface ReturnDetail {
+  id: string;
+  originalInvoiceNo: string;
+  reason: ReturnReason;
+  cashierName: string;
+  items: {
+    saleItemId: string;
+    productName: string;
+    productSku: string;
+    quantityReturned: number;
+    creditedAmount: number;
+  }[];
+  restockedToStock: boolean;
+  totalCredited: number;
+  exchangeTotal: number;
+  amountPaid: number;
+  exchangeSale: SaleResponse; // තියෙන import එකෙන්
+  createdAt: string;
+}
