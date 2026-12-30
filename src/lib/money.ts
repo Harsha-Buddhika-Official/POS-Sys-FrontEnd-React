@@ -5,3 +5,6 @@ export const formatCents = (cents: number) =>
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
+
+// backend එකෙන් එන rupee amount එකක් format කරන්න 
+export const formatAmount = (amount: number) => formatCents(Math.round(amount * 100));

@@ -5,9 +5,10 @@ interface Props {
   busy?: boolean;
   onClose: () => void;
   children: ReactNode;
+  hideCancel?: boolean;
 }
 
-export function Modal({ title, busy, onClose, children }: Props) {
+export function Modal({ title, busy, onClose, children, hideCancel }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => ref.current?.showModal(), []);
 
@@ -22,9 +23,11 @@ export function Modal({ title, busy, onClose, children }: Props) {
     >
       <h2 className="mb-4 text-xl font-bold text-ink">{title}</h2>
       {children}
-      <button type="button" disabled={busy} onClick={onClose} className="mt-3 w-full text-sm text-muted">
-        Cancel
-      </button>
+      {!hideCancel && (
+        <button type="button" disabled={busy} onClick={onClose} className="mt-3 w-full text-sm text-muted">
+          Cancel
+        </button>
+      )}
     </dialog>
   );
 }
