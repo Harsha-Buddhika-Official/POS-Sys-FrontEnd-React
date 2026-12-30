@@ -9,6 +9,7 @@ import { StartShiftPage } from "../features/shift/pages/StartShiftPage";
 import { ShiftGuard } from "./guards/ShiftGuard";
 import { CloseShiftPage } from "../features/shift/pages/CloseShiftPage";
 import { ProductsPage } from "../features/products/pages/ProductsPage";
+import { ReturnsPage } from "../features/returns/pages/ReturnsPage";
 
 export function AppRoutes() {
   return (
@@ -25,6 +26,7 @@ export function AppRoutes() {
         <Route element={<ShiftGuard />}>
           <Route element={<AppLayout />}>
             <Route path="/pos" element={<PosPage />} />
+            <Route path="/returns" element={<ReturnsPage />} />
           </Route>
         </Route>
       </Route>

@@ -1,3 +1,5 @@
+import { centsToAmount } from "../../../lib/money";
+import type { PaymentRequest } from "../types";
 export interface PaymentInput {
   cashCents: number; 
   cardCents: number;
@@ -13,4 +15,13 @@ export function checkPayment(totalCents: number, { cashCents, cardCents }: Payme
   else if (cashCents < cashDue) error = "Payment is less than the total";
 
   return { error, changeCents: error ? 0 : cashCents - cashDue };
+}
+
+export function toPaymentRequests({ cashCents, cardCents, cardRef }: PaymentInput): PaymentRequest[] {
+  const payments: PaymentRequest[] = [];
+  if (cashCents > 0) payments.push({ method: "CASH", amount: centsToAmount(cashCents) });
+  if (cardCents > 0) {
+    payments.push({ method: "CARD", amount: centsToAmount(cardCents), referenceNo: cardRef.trim() || undefined });
+  }
+  return payments;
 }
