@@ -17,6 +17,7 @@ import ManageHistory from "@mui/icons-material/ManageHistory";
 import GroupsOutlined from "@mui/icons-material/GroupsOutlined";
 import KeyOutlined from "@mui/icons-material/KeyOutlined";
 import { PasswordDialog } from "../../features/users/components/PasswordDialog";
+import ReceiptLongOutlined from "@mui/icons-material/ReceiptLongOutlined";
 
 // to නැති ඒවා = page එක තාම හදලා නැහැ
 const NAV: { label: string; icon: typeof Dashboard; roles: Role[]; to?: string }[] = [
@@ -40,6 +41,7 @@ const NAV: { label: string; icon: typeof Dashboard; roles: Role[]; to?: string }
 
   // 3. Transaction history
   { label: "Return History", icon: ManageHistory, roles: ["ADMIN"], to: "/returns/history" },
+  { label: "Sales history", icon: ReceiptLongOutlined, roles: ["ADMIN", "CASHIER"], to: "/sales" },
 
   // 4. Business monitoring
   { label: "Reports", icon: BarChart, roles: ["ADMIN"], to: "/" },

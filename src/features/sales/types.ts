@@ -41,6 +41,9 @@ export interface SaleResponse {
   payments: { id: string; method: PaymentMethod; amount: number; referenceNo: string | null }[];
   changeGiven: number | null;
   createdAt: string;
+  voidReason?: string;
+  voidedByName?: string;
+  voidedAt?: string;
 }
 
 export interface ReceiptResponse {
@@ -51,4 +54,15 @@ export interface ReceiptResponse {
   storePhone: string | null;
   footerText: string | null;
   sale: SaleResponse;
+}
+
+// අන්තිමට
+export interface SaleSummary {
+  id: string;
+  invoiceNo: string;
+  status: "COMPLETED" | "VOIDED";
+  customerName: string | null;
+  cashierName: string;
+  total: number;
+  createdAt: string;
 }

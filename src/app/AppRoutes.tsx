@@ -14,6 +14,7 @@ import { ReturnHistoryPage } from "../features/returns/pages/ReturnHistoryPage";
 import { CustomersPage } from "../features/customers/pages/CustomersPage";
 import { SettingsPage } from "../features/settings/pages/SettingsPage";
 import { UsersPage } from "../features/users/pages/UsersPage";
+import { SaleHistoryPage } from "../features/sales/pages/SaleHistoryPage";
 
 export function AppRoutes() {
   return (
@@ -27,6 +28,7 @@ export function AppRoutes() {
         <Route element={<AppLayout />}>
           <Route path="/" element={<RootPage />} />
           <Route path="/customers" element={<CustomersPage />} />
+          <Route path="/sales" element={<SaleHistoryPage />} />
         </Route>
         <Route element={<ShiftGuard />}>
           <Route element={<AppLayout />}>
