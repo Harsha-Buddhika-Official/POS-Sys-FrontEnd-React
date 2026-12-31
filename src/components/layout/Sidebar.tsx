@@ -14,6 +14,9 @@ import { useCurrentShift } from "../../features/shift/hooks/useShift";
 import { LogoutDialog } from "./LogoutDialog";
 import SwapHoriz from "@mui/icons-material/SwapHoriz";
 import ManageHistory from "@mui/icons-material/ManageHistory";
+import GroupsOutlined from "@mui/icons-material/GroupsOutlined";
+import KeyOutlined from "@mui/icons-material/KeyOutlined";
+import { PasswordDialog } from "../../features/users/components/PasswordDialog";
 
 // to නැති ඒවා = page එක තාම හදලා නැහැ
 const NAV: { label: string; icon: typeof Dashboard; roles: Role[]; to?: string }[] = [
@@ -25,7 +28,7 @@ const NAV: { label: string; icon: typeof Dashboard; roles: Role[]; to?: string }
   // { label: "Customers", icon: PeopleOutlined, roles: ["ADMIN", "CASHIER"], to: "/customers" },
   // { label: "Stock history", icon: DescriptionOutlined, roles: ["ADMIN"] },
   // { label: "Settings", icon: SettingsOutlined, roles: ["ADMIN"] },
-  
+
   // 1. Daily cashier operations
   { label: "Sale", icon: Dashboard, roles: ["ADMIN", "CASHIER"], to: "/pos" },
   { label: "Returns", icon: SwapHoriz, roles: ["ADMIN", "CASHIER"], to: "/returns" },
@@ -42,7 +45,8 @@ const NAV: { label: string; icon: typeof Dashboard; roles: Role[]; to?: string }
   { label: "Reports", icon: BarChart, roles: ["ADMIN"], to: "/" },
 
   // 5. Administration
-  { label: "Settings", icon: SettingsOutlined, roles: ["ADMIN"] },
+  { label: "Users", icon: GroupsOutlined, roles: ["ADMIN"], to: "/users" },
+  { label: "Settings", icon: SettingsOutlined, roles: ["ADMIN"], to: "/settings" },
 ];
 
 const BASE = "flex justify-center rounded-lg border-l-4 p-3";
@@ -53,6 +57,7 @@ export function Sidebar() {
   const { data: shift } = useCurrentShift();
   const logout = useLogout();
   const [confirmLogout, setConfirmLogout] = useState(false);
+  const [changingPassword, setChangingPassword] = useState(false);
 
   return (
     <nav className="flex shrink-0 justify-around gap-2 bg-white p-2 shadow-md md:w-20 md:flex-col md:justify-start md:gap-4 md:py-6">
@@ -82,11 +87,15 @@ export function Sidebar() {
           <EventBusy />
         </NavLink>
       )}
+      <button type="button" title="Change password" aria-label="Change password" className={`${BASE} ${IDLE} hover:bg-surface ${shift ? "" : "md:mt-auto"}`} onClick={() => setChangingPassword(true)}>
+        <KeyOutlined />
+      </button>
+      {changingPassword && <PasswordDialog onClose={() => setChangingPassword(false)} />}
       <button
         type="button"
         title="Logout"
         aria-label="Logout"
-        className={`${BASE} ${IDLE} hover:bg-surface ${shift ? "" : "md:mt-auto"}`}
+        className={`${BASE} ${IDLE} hover:bg-surface`} 
         disabled={logout.isPending}
         onClick={() => (shift ? setConfirmLogout(true) : logout.mutate())}
       >

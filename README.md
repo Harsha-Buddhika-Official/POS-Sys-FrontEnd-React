@@ -58,7 +58,7 @@ cp .env.example .env
 npm run dev
 ```
 
-### Environment Variables
+### Environment Variables Examples
 
 | Variable | Example | Description |
 |---|---|---|

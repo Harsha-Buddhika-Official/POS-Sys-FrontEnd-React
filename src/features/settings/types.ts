@@ -6,3 +6,11 @@ export interface StoreSettings {
   receiptFooterText?: string;
   updatedAt: string;
 }
+
+export interface StoreSettingsRequest {
+  storeName: string;
+  address: string;
+  phone: string;
+  cashDrawerEnabled: boolean;
+  receiptFooterText: string;
+}

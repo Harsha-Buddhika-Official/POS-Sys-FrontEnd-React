@@ -1,6 +1,6 @@
 import { ApiError } from "../../../lib/apiError";
 import { storeSettingsApi } from "../api/storeSettingsApi";
-import type { StoreSettings } from "../types";
+import type { StoreSettings, StoreSettingsRequest } from "../types";
 
 export const storeSettingsService = {
   /** null = admin තාම store settings හදලා නැහැ */
@@ -12,4 +12,13 @@ export const storeSettingsService = {
       throw error;
     }
   },
+
+  save: (form: StoreSettingsRequest) =>
+    storeSettingsApi.save({
+      ...form,
+      storeName: form.storeName.trim(),
+      address: form.address.trim(),
+      phone: form.phone.trim(),
+      receiptFooterText: form.receiptFooterText.trim(),
+    }),
 };
