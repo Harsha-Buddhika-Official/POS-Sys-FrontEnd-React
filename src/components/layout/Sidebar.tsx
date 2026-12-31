@@ -37,7 +37,7 @@ const NAV: { label: string; icon: typeof Dashboard; roles: Role[]; to?: string }
 
   // 2. Inventory management
   { label: "Products", icon: Inventory2Outlined, roles: ["ADMIN"], to: "/products" },
-  { label: "Stock History", icon: DescriptionOutlined, roles: ["ADMIN"] },
+  { label: "Stock history", icon: DescriptionOutlined, roles: ["ADMIN"], to: "/stock-history" },
 
   // 3. Transaction history
   { label: "Return History", icon: ManageHistory, roles: ["ADMIN"], to: "/returns/history" },
