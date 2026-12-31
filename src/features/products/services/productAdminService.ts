@@ -55,4 +55,7 @@ export const productAdminService = {
 
   setActive: ({ id, active }: { id: string; active: boolean }) =>
     productApi.setActive(id, active),
+
+  adjustStock: ({ id, change, note }: { id: string; change: number; note: string }) =>
+    productApi.adjustStock(id, change, note.trim()),
 };

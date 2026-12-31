@@ -16,4 +16,10 @@ export const productApi = {
     apiRequest<AdminProduct>(`/products/${id}/restock`, { method: "PATCH", body: { quantity } }),
   setActive: (id: string, active: boolean) =>
     apiRequest<void>(`/products/${id}/${active ? "reactivate" : "deactivate"}`, { method: "PATCH" }),
+
+  adjustStock: (id: string, quantityChange: number, note: string) =>
+    apiRequest<AdminProduct>(`/products/${id}/adjust-stock`, {
+      method: "PATCH",
+      body: { quantityChange, note },
+    }),
 };

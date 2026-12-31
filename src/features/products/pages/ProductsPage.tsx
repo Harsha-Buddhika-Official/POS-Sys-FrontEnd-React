@@ -8,6 +8,7 @@ import { RestockDialog } from "../components/RestockDialog";
 import { StatusDialog } from "../components/StatusDialog";
 import { useAdminProducts } from "../hooks/useAdminProducts";
 import type { AdminProduct } from "../types";
+import { AdjustStockDialog } from "../components/AdjustStockDialog";
 
 export function ProductsPage() {
   const products = useAdminProducts();
@@ -16,6 +17,7 @@ export function ProductsPage() {
   const [showCategories, setShowCategories] = useState(false);
   const [restocking, setRestocking] = useState<AdminProduct | null>(null);
   const [toggling, setToggling] = useState<AdminProduct | null>(null);
+  const [adjusting, setAdjusting] = useState<AdminProduct | null>(null);
 
   const term = search.trim().toLowerCase();
   const filtered = (products.data ?? []).filter((p) =>
@@ -40,13 +42,13 @@ export function ProductsPage() {
       {products.error && <p role="alert" className="text-red-700">{products.error.message}</p>}
       {products.isPending && <p className="text-muted">Loading products...</p>}
       {products.data && (
-        <ProductTable products={filtered} onEdit={setEditing} onRestock={setRestocking} onToggle={setToggling} />
+        <ProductTable products={filtered} onEdit={setEditing} onRestock={setRestocking} onToggle={setToggling} onAdjust={setAdjusting} />
       )}
 
       {editing && <ProductFormDialog product={editing === "new" ? null : editing} onClose={() => setEditing(null)} />}
       {showCategories && <CategoryDialog onClose={() => setShowCategories(false)} />}
       {restocking && <RestockDialog product={restocking} onClose={() => setRestocking(null)} />}
       {toggling && <StatusDialog product={toggling} onClose={() => setToggling(null)} />}
-    </main>
+      {adjusting && <AdjustStockDialog product={adjusting} onClose={() => setAdjusting(null)} />}    </main>
   );
 }

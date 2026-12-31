@@ -6,12 +6,13 @@ interface Props {
   onRestock: (product: AdminProduct) => void;
   onToggle: (product: AdminProduct) => void;
   onEdit: (product: AdminProduct) => void;
+  onAdjust: (product: AdminProduct) => void;
 }
 
 const money = (n: number) => formatCents(Math.round(n * 100));
 const HEADERS = ["Product", "Category", "Cost", "Price", "Stock", "Status", ""];
 
-export function ProductTable({ products, onRestock, onToggle, onEdit }: Props) {
+export function ProductTable({ products, onRestock, onToggle, onEdit, onAdjust }: Props) {
   return (
     <div className="min-h-0 flex-1 overflow-auto rounded-2xl border border-gray-200">
       <table className="w-full min-w-200 text-left text-sm">
@@ -22,7 +23,7 @@ export function ProductTable({ products, onRestock, onToggle, onEdit }: Props) {
           {products.map((p) => {
             const active = p.status === "ACTIVE";
             const low = p.stockQuantity <= p.minimumStock;
-            
+
             return (
               <tr key={p.id} className={active ? "" : "opacity-60"}>
                 <td className="px-4 py-3">
@@ -47,6 +48,9 @@ export function ProductTable({ products, onRestock, onToggle, onEdit }: Props) {
                   </button>
                   <button type="button" disabled={!active} onClick={() => onRestock(p)} className="mr-4 font-semibold text-primary disabled:opacity-40">
                     Restock
+                  </button>
+                  <button type="button" onClick={() => onAdjust(p)} className="mr-4 font-semibold text-primary">
+                    Adjust
                   </button>
                   <button type="button" onClick={() => onToggle(p)} className="text-muted underline">
                     {active ? "Deactivate" : "Activate"}

@@ -9,10 +9,17 @@ export function useAdminProducts() {
   });
 }
 
-/** admin list එකයි sale screen එකේ list එකයි දෙකම අලුත් වෙනවා */
 function useRefreshProducts() {
   const queryClient = useQueryClient();
-  return () => queryClient.invalidateQueries({ queryKey: productKeys.all });
+  return () => {
+    queryClient.invalidateQueries({ queryKey: productKeys.all });
+    queryClient.invalidateQueries({ queryKey: ["stock-movements"] });
+  };
+}
+
+export function useAdjustStock() {
+  const refresh = useRefreshProducts();
+  return useMutation({ mutationFn: productAdminService.adjustStock, onSettled: refresh });
 }
 
 export function useSaveProduct() {
