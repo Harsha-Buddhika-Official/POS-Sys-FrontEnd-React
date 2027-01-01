@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate } from "react-router";
+import { Link, Navigate } from "react-router";
 import { AuthLayout } from "../../../components/layout/AuthLayout";
 import { Button } from "../../../components/ui/Button";
 import { FullScreenMessage } from "../../../components/ui/FullScreenMessage";
@@ -80,6 +80,12 @@ export function StartShiftPage() {
         {openShift.isPending ? "Starting..." : "Start Shift"}
       </Button>
 
+      {user?.role === "ADMIN" && (
+        <Link to="/" className="mt-4 block text-center text-sm font-semibold text-primary">
+          Back to Dashboard
+        </Link>
+      )}
+      
       <button
         type="button"
         className="mt-4 w-full text-sm text-muted underline"

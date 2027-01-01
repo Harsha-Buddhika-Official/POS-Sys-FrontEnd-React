@@ -18,6 +18,7 @@ import GroupsOutlined from "@mui/icons-material/GroupsOutlined";
 import KeyOutlined from "@mui/icons-material/KeyOutlined";
 import { PasswordDialog } from "../../features/users/components/PasswordDialog";
 import ReceiptLongOutlined from "@mui/icons-material/ReceiptLongOutlined";
+import MoreTime from "@mui/icons-material/MoreTime";
 
 // to නැති ඒවා = page එක තාම හදලා නැහැ
 const NAV: { label: string; icon: typeof Dashboard; roles: Role[]; to?: string }[] = [
@@ -32,6 +33,7 @@ const NAV: { label: string; icon: typeof Dashboard; roles: Role[]; to?: string }
 
   // 1. Daily cashier operations
   { label: "Sale", icon: Dashboard, roles: ["ADMIN", "CASHIER"], to: "/pos" },
+
   { label: "Returns", icon: SwapHoriz, roles: ["ADMIN", "CASHIER"], to: "/returns" },
   { label: "Customers", icon: PeopleOutlined, roles: ["ADMIN", "CASHIER"], to: "/customers" },
 
@@ -60,6 +62,7 @@ export function Sidebar() {
   const logout = useLogout();
   const [confirmLogout, setConfirmLogout] = useState(false);
   const [changingPassword, setChangingPassword] = useState(false);
+  const canStartShift = user?.role === "ADMIN" && shift === null;
 
   return (
     <nav className="flex shrink-0 justify-around gap-2 bg-white p-2 shadow-md md:w-20 md:flex-col md:justify-start md:gap-4 md:py-6">
@@ -84,12 +87,18 @@ export function Sidebar() {
         ),
       )}
 
+      {canStartShift && (
+        <NavLink to="/shift/start" title="Start Shift" aria-label="Start Shift" className={`${BASE} ${IDLE} hover:bg-surface md:mt-auto`}>
+          <MoreTime />
+        </NavLink>
+      )}
+
       {shift && (
         <NavLink to="/shift/close" title="Close Shift" aria-label="Close Shift" className={`${BASE} ${IDLE} hover:bg-surface md:mt-auto`}>
           <EventBusy />
         </NavLink>
       )}
-      <button type="button" title="Change password" aria-label="Change password" className={`${BASE} ${IDLE} hover:bg-surface ${shift ? "" : "md:mt-auto"}`} onClick={() => setChangingPassword(true)}>
+      <button type="button" title="Change password" aria-label="Change password" className={`${BASE} ${IDLE} hover:bg-surface ${shift || canStartShift ? "" : "md:mt-auto"}`} onClick={() => setChangingPassword(true)}>
         <KeyOutlined />
       </button>
       {changingPassword && <PasswordDialog onClose={() => setChangingPassword(false)} />}
@@ -97,7 +106,7 @@ export function Sidebar() {
         type="button"
         title="Logout"
         aria-label="Logout"
-        className={`${BASE} ${IDLE} hover:bg-surface`} 
+        className={`${BASE} ${IDLE} hover:bg-surface`}
         disabled={logout.isPending}
         onClick={() => (shift ? setConfirmLogout(true) : logout.mutate())}
       >
