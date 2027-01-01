@@ -3,7 +3,6 @@ import { Toast } from "../../../components/ui/Toast";
 import { CategoryTabs } from "../../categories/components/CategoryTabs";
 import { useActiveCategories } from "../../categories/hooks/useCategories";
 import { CustomerPicker } from "../../customers/components/CustomerPicker";
-import type { Customer } from "../../customers/types";
 import { ProductCard } from "../../products/components/ProductCard";
 import { useProductFilter } from "../../products/hooks/useProductFilter";
 import { useBarcodeLookup, useSellableProducts } from "../../products/hooks/useProducts";
@@ -11,22 +10,22 @@ import type { SaleProduct } from "../../products/types";
 import { CartPanel } from "../components/CartPanel";
 import { PaymentDialog } from "../components/PaymentDialog";
 import { PosHeader } from "../components/PosHeader";
-import { useCart } from "../hooks/useCart";
+import { useSaleCart } from "../hooks/useSaleCart";
 import { cartTotals } from "../services/cartService";
 
 export function PosPage() {
   const products = useSellableProducts();
   const categories = useActiveCategories();
   const filter = useProductFilter(products.data ?? []);
-  const cart = useCart();
+  const cart = useSaleCart();
   const lookup = useBarcodeLookup();
-  const [customer, setCustomer] = useState<Customer | null>(null);
   const [picking, setPicking] = useState(false);
   const [paying, setPaying] = useState(false);
   const [scanMessage, setScanMessage] = useState<string | null>(null);
   const [toast, setToast] = useState<{ id: number } | null>(null);
   const error = products.error ?? categories.error;
 
+  // refresh කළාම cart එකේ price/discount/stock එකත් අලුත් වෙන්න
   const cartLines = cart.lines.map((line) => ({
     ...line,
     product: products.data?.find((p) => p.id === line.product.id) ?? line.product,
@@ -41,12 +40,6 @@ export function PosPage() {
   const addToCart = (product: SaleProduct) => {
     cart.add(product);
     setToast({ id: Date.now() });
-  };
-
-  // ඊළඟ customer ට පරණ නම යන්නේ නැති වෙන්න දෙකම clear කරනවා
-  const resetSale = () => {
-    cart.clear();
-    setCustomer(null);
   };
 
   const handleEnter = async () => {
@@ -71,36 +64,56 @@ export function PosPage() {
   return (
     <div className="flex h-full flex-col overflow-y-auto lg:flex-row lg:overflow-hidden">
       <main className="flex h-[75dvh] min-w-0 shrink-0 flex-col gap-5 p-4 md:p-6 lg:h-full lg:flex-1 lg:shrink">
-        <PosHeader search={filter.search} onSearchChange={filter.setSearch} onEnter={handleEnter} onRefresh={() => products.refetch()} />
-        <CategoryTabs categories={categories.data ?? []} selectedId={filter.categoryId} onSelect={filter.setCategoryId} onRefresh={() => categories.refetch()} />
+        <PosHeader
+          search={filter.search}
+          onSearchChange={filter.setSearch}
+          onEnter={handleEnter}
+          onRefresh={() => products.refetch()}
+        />
+        <CategoryTabs
+          categories={categories.data ?? []}
+          selectedId={filter.categoryId}
+          onSelect={filter.setCategoryId}
+          // onRefresh={() => categories.refetch()}
+        />
+
         {scanMessage && <p role="alert" className="text-red-700">{scanMessage}</p>}
         {error && <p role="alert" className="text-red-700">{error.message}</p>}
         {products.isPending && <p className="text-muted">Loading products...</p>}
-        {products.data && filter.filtered.length === 0 && <p className="text-muted">No products found</p>}
+        {products.data && filter.filtered.length === 0 && (
+          <p className="text-muted">No products found</p>
+        )}
 
         <div className="grid min-h-0 flex-1 auto-rows-max grid-cols-2 gap-4 overflow-y-auto sm:grid-cols-3 2xl:grid-cols-4">
           {filter.filtered.map((p) => (
-            <ProductCard key={p.id} product={p} inCart={cart.lines.find((l) => l.product.id === p.id)?.quantity ?? 0} onAdd={addToCart} />
+            <ProductCard
+              key={p.id}
+              product={p}
+              inCart={cart.lines.find((l) => l.product.id === p.id)?.quantity ?? 0}
+              onAdd={addToCart}
+            />
           ))}
         </div>
       </main>
 
       <CartPanel
         lines={cartLines}
-        customer={customer}
+        customer={cart.customer}
         onChangeCustomer={() => setPicking(true)}
         onChangeQuantity={cart.changeQuantity}
-        onClear={resetSale}
+        onClear={cart.clear}
         onCheckout={() => setPaying(true)}
       />
 
-      {picking && <CustomerPicker onSelect={setCustomer} onClose={() => setPicking(false)} />}
+      {picking && (
+        <CustomerPicker onSelect={cart.setCustomer} onClose={() => setPicking(false)} />
+      )}
       {paying && (
         <PaymentDialog
           lines={cartLines}
-          customerId={customer?.id}
+          customerId={cart.customer?.id}
           totalCents={cartTotals(cartLines).total}
-          onPaid={resetSale}
+          onPaid={cart.clear}
           onClose={() => setPaying(false)}
         />
       )}

@@ -3,6 +3,7 @@ import { ApiError } from "../../../lib/apiError";
 import { shiftService } from "../services/shiftService";
 import { shiftKeys } from "./shiftKeys";
 import { storeSettingsKeys } from "../../settings/hooks/useStoreSettings";
+import { saleDraftKey } from "../../sales/hooks/useSaleCart";
 
 export function useCurrentShift() {
   return useQuery({
@@ -34,7 +35,9 @@ export function useCloseShift() {
 
   return useMutation({
     mutationFn: shiftService.close,
-    onSuccess: () => queryClient.setQueryData(shiftKeys.current, null),
-    onError: () => queryClient.invalidateQueries({ queryKey: shiftKeys.current }),
+    onSuccess: () => {
+      queryClient.removeQueries({ queryKey: saleDraftKey });
+      queryClient.setQueryData(shiftKeys.current, null);
+    }, onError: () => queryClient.invalidateQueries({ queryKey: shiftKeys.current }),
   });
 }

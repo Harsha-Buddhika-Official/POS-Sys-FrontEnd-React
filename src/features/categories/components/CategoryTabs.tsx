@@ -25,7 +25,6 @@ interface Props {
   categories: Category[];
   selectedId: string | null;
   onSelect: (id: string | null) => void;
-  onRefresh: () => void;
 }
 
 export function CategoryTabs({
